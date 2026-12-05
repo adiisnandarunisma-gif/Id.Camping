@@ -1,0 +1,209 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ID Camping</title><style>body{margin:0;background:var(--page-background,#f3f6f2);color:var(--page-text,#1d2a21);font:16px system-ui}header{background:var(--header-color,#174b35);color:white;padding:22px}main{max-width:1050px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.box{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 12px #0001}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item,.adminitem{border:1px solid #dfe7df;border-radius:10px;padding:12px}.photo{width:100%;height:135px;object-fit:cover;border-radius:8px}.muted{color:#68766d;font-size:13px}button{background:var(--button-color,#174b35);color:white;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;margin:3px}button:disabled{background:#aaa}.alt{background:#e7eee8;color:#174b35}.danger{background:#a32d2d}input{width:100%;padding:9px;border:1px solid #ccd8ce;border-radius:8px;margin:4px 0 10px;box-sizing:border-box}.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:8px 0}.admin{grid-column:1/-1}.total{font-size:20px;font-weight:bold;margin:12px 0}details summary{font-weight:bold;cursor:pointer}.low{color:#a32d2d;font-weight:bold}@media(max-width:700px){main{grid-template-columns:1fr}.admin{grid-column:auto}.grid{grid-template-columns:1fr 1fr}}</style></head><body><header><h1 id="siteTitle">🏕️ ID CAMPING</h1><div id="siteTagline">Sewa perlengkapan camping</div><div id="siteAddress" class="muted" style="color:#e4eee7;margin-top:6px"></div></header><nav id="socialMenu" style="max-width:1050px;margin:12px auto;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap"></nav><main><section id="catalogSection" class="box"><h2>Katalog Peralatan</h2><div id="catalog" class="grid"></div></section><section id="rentalSection" class="box"><h2>Formulir Sewa</h2><div id="cart" class="muted">Keranjang kosong.</div><label>Durasi sewa (hari)</label><input id="days" type="number" min="1" value="1"><label>Tanggal mulai</label><input id="date" type="date"><label>Nama penyewa</label><input id="customer" placeholder="Nama lengkap"><label>Alamat / catatan</label><input id="address" placeholder="Alamat pengantaran atau pengambilan"><div class="total" id="total">Total: Rp0</div><button onclick="sendOrder()">Pesan via WhatsApp</button><button class="alt" onclick="downloadRentalPDF()">Cetak / Simpan Formulir PDF</button><p class="muted">Stok yang terlihat adalah jumlah fisik tercatat. Pastikan admin mengonfirmasi jadwal sebelum pesanan disetujui.</p></section><section id="adminSection" class="box admin"><details id="admin"><summary>🔐 LOGIN ADMIN</summary><div id="adminContent" hidden><p class="muted">PIN awal 123456. Ganti PIN setelah masuk.</p><h3>Tambah barang</h3><label>Nama barang</label><input id="pname" placeholder="Misal: Tenda dome 4 orang"><label>Harga sewa per hari (Rp)</label><input id="pprice" type="number" min="0"><label>Jumlah stok</label><input id="pstock" type="number" min="0" value="1"><label>Foto barang</label><input id="pimage" type="file" accept="image/*"><button onclick="addProduct()">Tambah barang</button><h3>Kelola daftar barang dan stok</h3><div id="manage"></div>
+<h3>Menu Akun Media Sosial</h3>
+<p class="muted">Isi nama akun atau tautan lengkap akun resmi ID CAMPING. Kosongkan jika tidak digunakan.</p>
+<label>Instagram (tautan akun)</label><input id="socialInstagram" type="url" placeholder="https://instagram.com/nam akun">
+<label>Facebook (tautan halaman)</label><input id="socialFacebook" type="url" placeholder="https://facebook.com/namahalaman">
+<label>TikTok (tautan akun)</label><input id="socialTiktok" type="url" placeholder="https://tiktok.com/@namaakun">
+<label>YouTube (tautan channel)</label><input id="socialYoutube" type="url" placeholder="https://youtube.com/@namachannel">
+<label>WhatsApp (nomor/tautan chat)</label><input id="socialWhatsapp" type="url" placeholder="https://wa.me/6287766714732">
+<button type="button" onclick="saveSocialLinks()">Simpan Akun Media Sosial</button>
+<hr><h3>Atur tampilan aplikasi</h3><p class="muted">Ubah nama, keterangan, alamat, dan warna. Setelah selesai, tekan tombol “Simpan tampilan”. Perubahan akan terlihat di halaman utama.</p>
+<label>Nama toko</label><input id="appearanceTitle" placeholder="ID CAMPING">
+<label>Keterangan di bawah nama toko</label><input id="appearanceTagline" placeholder="Sewa perlengkapan camping">
+<label>Alamat toko</label><input id="appearanceAddress" placeholder="Masukkan alamat toko">
+<label>Warna header</label><input id="appearanceHeader" type="color" value="#174b35">
+<label>Warna tombol</label><input id="appearanceButton" type="color" value="#174b35">
+<label>Warna latar halaman</label><input id="appearanceBackground" type="color" value="#f3f6f2">
+<h4>Foto untuk semua bagian tampilan</h4>
+<label>Foto latar halaman utama</label><input id="appearanceBackgroundPhoto" type="file" accept="image/*">
+<p id="backgroundPhotoStatus" class="muted">Belum ada foto latar halaman.</p>
+<label>Foto latar bagian header / judul toko</label><input id="appearanceHeaderPhoto" type="file" accept="image/*">
+<p id="headerPhotoStatus" class="muted">Belum ada foto header.</p>
+<label>Foto latar kotak katalog</label><input id="appearanceCatalogPhoto" type="file" accept="image/*">
+<p id="catalogPhotoStatus" class="muted">Belum ada foto katalog.</p>
+<label>Foto latar formulir sewa</label><input id="appearanceFormPhoto" type="file" accept="image/*">
+<p id="formPhotoStatus" class="muted">Belum ada foto formulir.</p>
+<label>Foto latar panel admin</label><input id="appearanceAdminPhoto" type="file" accept="image/*">
+<p id="adminPhotoStatus" class="muted">Belum ada foto panel admin.</p>
+<button type="button" class="alt" onclick="clearAppearancePhotos()">Hapus semua foto latar</button>
+<label>Warna teks</label><input id="appearanceText" type="color" value="#1d2a21">
+<button onclick="saveAppearance()">Simpan tampilan</button>
+<button class="alt" onclick="resetAppearance()">Kembalikan tampilan awal</button>
+<hr><label>Ganti PIN admin</label><input id="pinnew" type="password" placeholder="PIN baru minimal 6 karakter"><button onclick="changePin()">Simpan PIN baru</button><button class="alt" onclick="logout()">Keluar admin</button><button class="alt" onclick="backup()">Unduh cadangan data</button><input id="restore" type="file" accept="application/json" onchange="restoreData(event)"></div></details></section></main><script>
+const seed=[['Tenda kapasitas 4 orang',50000,4,'⛺'],['Carrier camping',30000,8,'🎒'],['Sleeping bag',15000,10,'🛏️'],['Matras camping',10000,12,'🧘'],['Kompor portable',20000,5,'🔥'],['Lampu camping',10000,10,'🔦']];const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};const defaultAppearance={title:'🏕️ ID CAMPING',tagline:'Sewa perlengkapan camping',address:'',header:'#174b35',button:'#174b35',background:'#f3f6f2',backgroundPhoto:'',text:'#1d2a21'};
+let appearance={...defaultAppearance,headerPhoto:'',catalogPhoto:'',formPhoto:'',adminPhoto:'',...read('idc_appearance',{})};
+function applyAppearance(){
+ document.getElementById('siteTitle').textContent=appearance.title||defaultAppearance.title;
+ document.getElementById('siteTagline').textContent=appearance.tagline||defaultAppearance.tagline;
+ document.getElementById('siteAddress').textContent=appearance.address||'';
+ document.documentElement.style.setProperty('--header-color',appearance.header);
+ document.documentElement.style.setProperty('--button-color',appearance.button);
+ document.documentElement.style.setProperty('--page-background',appearance.background);
+ document.body.style.backgroundImage=appearance.backgroundPhoto?'url("'+appearance.backgroundPhoto+'")':'none';
+ document.body.style.backgroundSize='cover';
+ document.body.style.backgroundPosition='center';
+ document.body.style.backgroundAttachment='fixed';
+ document.querySelector('header').style.backgroundImage=appearance.headerPhoto?'linear-gradient(#0005,#0005),url("'+appearance.headerPhoto+'")':'none';
+ document.querySelector('header').style.backgroundSize='cover';
+ document.querySelector('header').style.backgroundPosition='center';
+ const sectionPhotos=[
+   ['catalogSection',appearance.catalogPhoto],
+   ['rentalSection',appearance.formPhoto],
+   ['adminSection',appearance.adminPhoto]
+ ];
+ sectionPhotos.forEach(([id,photo])=>{
+   const el=document.getElementById(id);
+   if(el){
+     el.style.backgroundImage=photo?'linear-gradient(#ffffffd9,#ffffffd9),url("'+photo+'")':'none';
+     el.style.backgroundSize='cover';
+     el.style.backgroundPosition='center';
+   }
+ });
+ document.documentElement.style.setProperty('--page-text',appearance.text);
+}
+
+const defaultSocial={instagram:'',facebook:'',tiktok:'',youtube:'',whatsapp:'https://wa.me/6287766714732'};
+let socialLinks={...defaultSocial,...read('idc_social_links',{})};
+function safeSocialUrl(value){
+ try{let u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}
+}
+function renderSocialMenu(){
+ const items=[
+  ['instagram','Instagram','◎'],['facebook','Facebook','f'],['tiktok','TikTok','♪'],['youtube','YouTube','▶'],['whatsapp','WhatsApp','☎']
+ ];
+ $('socialMenu').innerHTML=items.filter(([key])=>safeSocialUrl(socialLinks[key])).map(([key,label,icon])=>
+  `<a href="${esc(safeSocialUrl(socialLinks[key]))}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff;color:#174b35;border:1px solid #dfe7df;border-radius:20px;padding:8px 12px;font-weight:600">${icon} ${label}</a>`
+ ).join('');
+ $('socialMenu').style.display=items.some(([key])=>safeSocialUrl(socialLinks[key]))?'flex':'none';
+}
+function loadSocialForm(){
+ $('socialInstagram').value=socialLinks.instagram||'';
+ $('socialFacebook').value=socialLinks.facebook||'';
+ $('socialTiktok').value=socialLinks.tiktok||'';
+ $('socialYoutube').value=socialLinks.youtube||'';
+ $('socialWhatsapp').value=socialLinks.whatsapp||'';
+}
+function saveSocialLinks(){
+ const next={
+  instagram:$('socialInstagram').value.trim(),
+  facebook:$('socialFacebook').value.trim(),
+  tiktok:$('socialTiktok').value.trim(),
+  youtube:$('socialYoutube').value.trim(),
+  whatsapp:$('socialWhatsapp').value.trim()
+ };
+ for(const [key,value] of Object.entries(next)){
+  if(value&&!safeSocialUrl(value))return alert('Tautan '+key+' tidak valid. Gunakan alamat lengkap yang diawali https://');
+ }
+ socialLinks=next;
+ localStorage.setItem('idc_social_links',JSON.stringify(socialLinks));
+ renderSocialMenu();
+ alert('Akun media sosial berhasil disimpan.');
+}
+function loadAppearanceForm(){
+ $('appearanceTitle').value=appearance.title||defaultAppearance.title;
+ $('appearanceTagline').value=appearance.tagline||defaultAppearance.tagline;
+ $('appearanceAddress').value=appearance.address||'';
+ $('appearanceHeader').value=appearance.header||defaultAppearance.header;
+ $('appearanceButton').value=appearance.button||defaultAppearance.button;
+ $('appearanceBackground').value=appearance.background||defaultAppearance.background;
+ $('appearanceBackgroundPhoto').value='';
+ $('appearanceHeaderPhoto').value='';
+ $('appearanceCatalogPhoto').value='';
+ $('appearanceFormPhoto').value='';
+ $('appearanceAdminPhoto').value='';
+ $('backgroundPhotoStatus').textContent=appearance.backgroundPhoto?'Foto latar halaman sudah terpasang. Pilih foto baru untuk menggantinya.':'Belum ada foto latar halaman.';
+ $('headerPhotoStatus').textContent=appearance.headerPhoto?'Foto header sudah terpasang. Pilih foto baru untuk menggantinya.':'Belum ada foto header.';
+ $('catalogPhotoStatus').textContent=appearance.catalogPhoto?'Foto katalog sudah terpasang. Pilih foto baru untuk menggantinya.':'Belum ada foto katalog.';
+ $('formPhotoStatus').textContent=appearance.formPhoto?'Foto formulir sudah terpasang. Pilih foto baru untuk menggantinya.':'Belum ada foto formulir.';
+ $('adminPhotoStatus').textContent=appearance.adminPhoto?'Foto panel admin sudah terpasang. Pilih foto baru untuk menggantinya.':'Belum ada foto panel admin.';
+ $('appearanceText').value=appearance.text||defaultAppearance.text;
+}
+async function saveAppearance(){
+ try{
+  let photo=appearance.backgroundPhoto||'', headerPhoto=appearance.headerPhoto||'';
+  let catalogPhoto=appearance.catalogPhoto||'', formPhoto=appearance.formPhoto||'', adminPhoto=appearance.adminPhoto||'';
+  const selected=$('appearanceBackgroundPhoto').files[0];
+  const selectedHeader=$('appearanceHeaderPhoto').files[0];
+  const selectedCatalog=$('appearanceCatalogPhoto').files[0];
+  const selectedForm=$('appearanceFormPhoto').files[0];
+  const selectedAdmin=$('appearanceAdminPhoto').files[0];
+  if(selected)photo=await readPhoto(selected);
+  if(selectedHeader)headerPhoto=await readPhoto(selectedHeader);
+  if(selectedCatalog)catalogPhoto=await readPhoto(selectedCatalog);
+  if(selectedForm)formPhoto=await readPhoto(selectedForm);
+  if(selectedAdmin)adminPhoto=await readPhoto(selectedAdmin);
+  appearance={title:$('appearanceTitle').value.trim()||defaultAppearance.title,tagline:$('appearanceTagline').value.trim(),address:$('appearanceAddress').value.trim(),header:$('appearanceHeader').value,button:$('appearanceButton').value,background:$('appearanceBackground').value,backgroundPhoto:photo,headerPhoto:headerPhoto,catalogPhoto:catalogPhoto,formPhoto:formPhoto,adminPhoto:adminPhoto,text:$('appearanceText').value};
+  localStorage.setItem('idc_appearance',JSON.stringify(appearance));
+  applyAppearance();loadAppearanceForm();
+  alert('Tampilan dan foto background berhasil disimpan.');
+ }catch(e){alert('Foto gagal disimpan. Coba gunakan foto yang ukurannya lebih kecil.');}
+}
+function clearAppearancePhotos(){
+ appearance.backgroundPhoto='';
+ appearance.headerPhoto='';
+ appearance.catalogPhoto='';
+ appearance.formPhoto='';
+ appearance.adminPhoto='';
+ localStorage.setItem('idc_appearance',JSON.stringify(appearance));
+ applyAppearance();loadAppearanceForm();
+ alert('Semua foto latar sudah dihapus.');
+}
+function resetAppearance(){
+ if(!confirm('Kembalikan tampilan ke pengaturan awal?'))return;
+ appearance={...defaultAppearance};localStorage.setItem('idc_appearance',JSON.stringify(appearance));loadAppearanceForm();applyAppearance();alert('Tampilan awal dipulihkan.');
+}
+let products=read('idc_stock_products',seed.map((x,i)=>({id:i+1,name:x[0],price:x[1],stock:x[2],photo:'',emoji:x[3]}))),pin=read('idc_stock_pin','123456'),cart={},logged=false;const $=x=>document.getElementById(x),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');function save(){localStorage.setItem('idc_stock_products',JSON.stringify(products));localStorage.setItem('idc_stock_pin',JSON.stringify(pin))}function render(){ $('catalog').innerHTML=products.map(p=>`<article class="item">${p.photo?`<img class="photo" src="${p.photo}">`:`<div style="font-size:36px">${p.emoji||'🏕️'}</div>`}<b>${esc(p.name)}</b><p class="muted">${rp(p.price)} / hari</p><p class="${p.stock<1?'low':'muted'}">Stok tersedia: ${p.stock}</p><button ${p.stock<1?'disabled':''} onclick="addCart(${p.id})">Tambah</button></article>`).join('')||'Belum ada barang.';renderCart();if(logged)renderManage()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function addCart(id){let p=products.find(x=>x.id===id);if((cart[id]||0)>=p.stock)return alert('Jumlah melebihi stok yang tersedia.');cart[id]=(cart[id]||0)+1;renderCart()}function changeQty(id,d){let p=products.find(x=>x.id===id);cart[id]=(cart[id]||0)+d;if(cart[id]>p.stock)cart[id]=p.stock;if(cart[id]<=0)delete cart[id];renderCart()}function renderCart(){let ids=Object.keys(cart);$('cart').innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="row"><span>${esc(p.name)}<br><small>${rp(p.price)} × ${cart[id]}</small></span><span><button class="alt" onclick="changeQty(${id},-1)">−</button>${cart[id]}<button class="alt" onclick="changeQty(${id},1)">+</button></span></div>`}).join(''):'Keranjang kosong.';let days=Math.max(1,+$('days').value||1);$('total').textContent='Total: '+rp(ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0)*days)}$('days').oninput=renderCart;function readPhoto(file){return new Promise((ok,no)=>{if(!file)return ok('');let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}async function addProduct(){let name=$('pname').value.trim(),price=+$('pprice').value,stock=+$('pstock').value;if(!name||price<0||stock<0||!Number.isInteger(stock))return alert('Lengkapi nama, harga, dan stok dengan benar.');try{let photo=await readPhoto($('pimage').files[0]);products.push({id:Date.now(),name,price,stock,photo,emoji:'🏕️'});save();$('pname').value=$('pprice').value='';$('pstock').value=1;$('pimage').value='';render()}catch(e){alert('Foto gagal dibaca.')}}function renderManage(){$('manage').innerHTML=products.map(p=>`<div class="adminitem"><b>${esc(p.name)}</b><label>Harga / hari</label><input id="price${p.id}" type="number" value="${p.price}"><label>Jumlah stok fisik</label><input id="stock${p.id}" type="number" min="0" value="${p.stock}"><label>Ganti foto</label><input id="photo${p.id}" type="file" accept="image/*"><button onclick="updateProduct(${p.id})">Simpan</button><button class="danger" onclick="removeProduct(${p.id})">Hapus</button></div>`).join('')}async function updateProduct(id){let p=products.find(x=>x.id===id),price=+$('price'+id).value,stock=+$('stock'+id).value;if(price<0||stock<0||!Number.isInteger(stock))return alert('Harga atau stok tidak valid.');p.price=price;p.stock=stock;try{let f=$('photo'+id).files[0];if(f)p.photo=await readPhoto(f);save();render()}catch{alert('Foto tidak dapat diproses.')}}function removeProduct(id){if(confirm('Hapus barang ini?')){products=products.filter(p=>p.id!==id);delete cart[id];save();render()}}
+function downloadRentalPDF(){
+ let ids=Object.keys(cart);
+ if(!ids.length)return alert('Pilih barang terlebih dahulu.');
+ let name=$('customer').value.trim(),date=$('date').value;
+ if(!name||!date)return alert('Isi nama penyewa dan tanggal mulai sewa terlebih dahulu.');
+ for(let id of ids)if(cart[id]>products.find(p=>p.id==id).stock)return alert('Jumlah barang melebihi stok. Periksa kembali keranjang.');
+ let days=Math.max(1,+$('days').value||1);
+ let total=ids.reduce((sum,id)=>sum+products.find(p=>p.id==id).price*cart[id],0)*days;
+ let fmtDate=v=>{if(!v)return '-';let d=new Date(v+'T00:00:00');return d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})};
+ let start=new Date(date+'T00:00:00');let end=new Date(start);end.setDate(end.getDate()+days);
+ let endText=end.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+ let rows=ids.map((id,i)=>{
+   let p=products.find(x=>x.id==id),qty=cart[id],amount=p.price*qty*days;
+   return `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${qty}</td><td>${rp(p.price)}</td><td>${days} hari</td><td>${rp(amount)}</td></tr>`;
+ }).join('');
+ let store=esc(appearance.title||'ID CAMPING'),tag=esc(appearance.tagline||'Sewa perlengkapan camping'),storeAddress=esc(appearance.address||'-');
+ let popup=window.open('','_blank');
+ if(!popup)return alert('Jendela PDF diblokir browser. Izinkan pop-up untuk aplikasi ini, lalu coba lagi.');
+ popup.document.open();
+ popup.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Formulir Penyewaan - ${store}</title><style>
+ *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#202820;margin:28px;font-size:12px}
+ h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;text-align:center;margin:24px 0}
+ .muted{color:#555;font-size:11px}.top{border-bottom:2px solid #234d37;padding-bottom:12px}
+ .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+ .field{padding:8px;border:1px solid #bbb;min-height:34px}.field b{display:block;font-size:10px;color:#555;margin-bottom:4px}
+ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #999;padding:8px;text-align:left}th{background:#edf2ee}
+ .total{text-align:right;font-size:16px;font-weight:bold;margin:16px 0}
+ .note{margin-top:20px;border:1px solid #bbb;padding:10px;line-height:1.5}
+ .sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:42px;text-align:center}
+ .sign div{height:95px}.line{margin-top:65px;border-top:1px solid #333;padding-top:6px}
+ @media print{body{margin:15mm}@page{size:A4;margin:12mm}}
+ </style></head><body>
+ <div class="top"><h1>${store}</h1><div>${tag}</div><div class="muted">Alamat: ${storeAddress}</div></div>
+ <h2>FORMULIR PENYEWAAN PERLENGKAPAN CAMPING</h2>
+ <div class="meta">
+ <div class="field"><b>NAMA PENYEWA</b>${esc(name)}</div>
+ <div class="field"><b>TANGGAL PEMBUATAN</b>${new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</div>
+ <div class="field"><b>ALAMAT PENGANTARAN / PENGAMBILAN</b>${esc($('address').value.trim()||'-')}</div>
+ <div class="field"><b>TANGGAL MULAI SEWA</b>${fmtDate(date)}</div>
+ <div class="field"><b>DURASI SEWA</b>${days} hari</div>
+ <div class="field"><b>PERKIRAAN AKHIR SEWA</b>${endText}</div>
+ </div>
+ <b>DAFTAR BARANG YANG DISEWA</b>
+ <table><thead><tr><th>No.</th><th>Nama barang</th><th>Jumlah</th><th>Harga / hari</th><th>Durasi</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="total">TOTAL ESTIMASI: ${rp(total)}</div>
+ <div class="note"><b>Ketentuan:</b><br>1. Formulir ini merupakan pengajuan penyewaan dan bukan bukti bahwa barang telah disetujui tersedia.<br>2. Penyewaan berlaku setelah pihak ID CAMPING mengonfirmasi ketersediaan barang dan menyepakati ketentuan sewa.<br>3. Penyewa wajib menjaga barang dan mengembalikannya sesuai kesepakatan.</div>
+ <div class="sign"><div>Penyewa<div class="line">${esc(name)}</div></div><div>Petugas ID CAMPING<div class="line">(....................................)</div></div></div>
+ <p class="muted" style="text-align:center;margin-top:22px">Dokumen dibuat melalui aplikasi ${store}.</p>
+ <script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script>
+ </body></html>`);
+ popup.document.close();
+}
+function sendOrder(){let ids=Object.keys(cart);if(!ids.length)return alert('Pilih barang terlebih dahulu.');let name=$('customer').value.trim(),date=$('date').value;if(!name||!date)return alert('Isi nama dan tanggal sewa.');for(let id of ids)if(cart[id]>products.find(p=>p.id==id).stock)return alert('Stok berubah, periksa keranjang.');let days=Math.max(1,+$('days').value||1),total=ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0)*days;let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return `${p.name} x${cart[id]} — ${rp(p.price*cart[id]*days)}`});let msg=`Halo ID CAMPING, saya ingin mengajukan sewa.\nNama: ${name}\nTanggal mulai: ${date}\nDurasi: ${days} hari\n${lines.join('\n')}\nTotal estimasi: ${rp(total)}\nAlamat: ${$('address').value}\nMohon konfirmasi ketersediaan.`;window.open('https://wa.me/6287766714732?text='+encodeURIComponent(msg),'_blank')}$('admin').addEventListener('toggle',()=>{if($('admin').open&&!logged){let v=prompt('PIN Admin:');if(v===pin){logged=true;$('adminContent').hidden=false;renderManage();loadAppearanceForm();loadSocialForm()}else{$('admin').open=false;if(v!==null)alert('PIN salah.')}}});function changePin(){let v=$('pinnew').value;if(v.length<6)return alert('PIN minimal 6 karakter.');pin=v;save();$('pinnew').value='';alert('PIN diganti.')}function logout(){logged=false;$('adminContent').hidden=true;$('admin').open=false}function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(products)],{type:'application/json'}));a.href=u;a.download='cadangan-stok-id-camping.json';a.click();URL.revokeObjectURL(u)}function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;products=d;save();render()}catch{alert('File cadangan tidak valid')}};r.readAsText(f)}applyAppearance();renderSocialMenu();render();
+</script></body></html>
